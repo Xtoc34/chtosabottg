@@ -1,0 +1,13 @@
+services:
+  bot:
+    image: active-eye-bot:latest
+    build: .
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      ADMIN_IDS: ${ADMIN_IDS}
+      DATABASE_URL: sqlite:///bot_database.db
+      PRICE_PER_SEARCH: ${PRICE_PER_SEARCH:-15}
+      PRICE_MONTHLY_SUBSCRIPTION: ${PRICE_MONTHLY_SUBSCRIPTION:-1000}
+    volumes:
+      - ./bot_database.db:/app/bot_database.db
+    restart: always
